@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { scanTodos, createTodo, updateTodo, deleteTodo } from './dynamo';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import Button from 'react-bootstrap/Button';
+import Card from 'react-bootstrap/Card';
 import './App.scss'
 
 function App() {
@@ -44,37 +47,42 @@ function App() {
     <>
     <div className='section-four'>
     <div className='section-one'>
-      <h1>Vite + React + SCSS</h1>
-      <div style={{ margin: '1rem 0' }}>
-        <div className='section-five'>
+<Card style={{ width: '24rem', margin: '2rem auto' }}>
+  <Card.Body>
+    <Card.Title>Todo List</Card.Title>
+    <h1>Vite + React + SCSS</h1>
+    <div style={{ margin: '1rem 0' }}>
+      <div className='section-five'>
         <input
           value={input}
           onChange={e => setInput(e.target.value)}
           placeholder="Add a todo"
         />
-        <button onClick={handleAdd}>Add</button>
-        </div>
+        <Button variant="primary" onClick={handleAdd}>Add</Button>
       </div>
-      </div>
-      <div className='section-six'>
-      <ul>
-        {todos.map(todo => (
-          <li key={todo.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <input
-              type="checkbox"
-              checked={todo.completed}
-              onChange={() => handleUpdate(todo.id, todo.completed)}
-            />
-            <span style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>{todo.text}</span>
-            <div className='section-two'>
+    </div>
+    <div className='section-six'>
+    <ul>
+      {todos.map(todo => (
+        <li key={todo.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <input
+            type="checkbox"
+            checked={todo.completed}
+            onChange={() => handleUpdate(todo.id, todo.completed)}
+          />
+          <span style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>{todo.text}</span>
+          <div className='section-two'>
             <button onClick={() => handleDelete(todo.id)} style={{ color: 'red', marginLeft: 8 }}>×</button>
-            </div>
-          </li>
-        ))}
-      </ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+    </div>
+    </Card.Body>
+        </Card>
       </div>
-      </div>
-    </>
+    </div>
+  </>
   )
 }
 
