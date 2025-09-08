@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { scanTodos, createTodo, updateTodo, deleteTodo } from './dynamo';
-import './App.css'
+import './App.scss'
 
 function App() {
   const [todos, setTodos] = useState([]);
@@ -42,15 +42,21 @@ function App() {
 
   return (
     <>
-      <h1>Vite + React + Tailwind CSS</h1>
+    <div className='section-four'>
+    <div className='section-one'>
+      <h1>Vite + React + SCSS</h1>
       <div style={{ margin: '1rem 0' }}>
+        <div className='section-five'>
         <input
           value={input}
           onChange={e => setInput(e.target.value)}
           placeholder="Add a todo"
         />
         <button onClick={handleAdd}>Add</button>
+        </div>
       </div>
+      </div>
+      <div className='section-six'>
       <ul>
         {todos.map(todo => (
           <li key={todo.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -60,10 +66,14 @@ function App() {
               onChange={() => handleUpdate(todo.id, todo.completed)}
             />
             <span style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>{todo.text}</span>
+            <div className='section-two'>
             <button onClick={() => handleDelete(todo.id)} style={{ color: 'red', marginLeft: 8 }}>×</button>
+            </div>
           </li>
         ))}
       </ul>
+      </div>
+      </div>
     </>
   )
 }
